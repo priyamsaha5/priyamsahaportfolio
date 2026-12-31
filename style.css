@@ -1,0 +1,96 @@
+:root {
+  --sky: #6cc2f8;
+  --ink: #0c2140;
+  --paper: #f5faff;
+  --white: #ffffff;
+  --orange: #ff6b2c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.05rem/1.65 "Instrument Sans", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+h1, h2, h3, .motto, .brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1.25rem; }
+.wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+
+.nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem;
+  align-items: center; padding: 1rem 1.25rem; background: var(--sky);
+}
+.brand { font-size: clamp(1.9rem, 5vw, 2.6rem); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+nav a { text-decoration: none; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+
+.hero { background: var(--sky); }
+.hero-grid {
+  display: grid; grid-template-columns: 1.3fr 1fr;
+  gap: 2rem; align-items: end; padding-top: 2rem;
+}
+.hero-grid > * { min-width: 0; }
+.hero-grid > div { align-self: center; padding-bottom: 2rem; }
+.hero img { width: 100%; border-radius: 12rem 12rem 0 0; }
+.lead { margin: 1.25rem 0; max-width: 32rem; font-size: 1.2rem; }
+.motto {
+  display: inline-block; padding: .5rem 1rem; background: var(--white);
+  font-size: 1.35rem; transform: rotate(-2deg);
+}
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn {
+  padding: .75rem 1.4rem; border: 2px solid var(--ink); border-radius: 2rem;
+  background: var(--ink); color: var(--white); font-weight: 600; text-decoration: none;
+}
+.btn.ghost { background: transparent; color: var(--ink); }
+
+main > section.wrap { padding-block: 4rem 0; }
+#about p { max-width: 38rem; font-size: 1.2rem; }
+
+.skills div {
+  display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; align-items: center;
+  padding: 1rem 0; border-top: 2px solid var(--ink);
+}
+dt { font: 800 1.6rem "Bricolage Grotesque", system-ui, sans-serif; }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+article { background: var(--white); border-top: .5rem solid var(--orange); padding: 1.5rem; }
+h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+
+.contact { margin-top: 4rem; padding-block: 3.5rem; background: var(--ink); color: var(--white); }
+.contact ul { list-style: none; margin-top: 1.25rem; }
+footer { padding-block: 1.5rem; }
+
+@media (max-width: 700px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-grid > div { padding-bottom: 2rem; }
+  .hero img { max-width: 22rem; margin-inline: auto; }
+  .skills div { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Colourful background shapes (painted as backgrounds, so no sideways scroll) */
+body {
+  background-image:
+    radial-gradient(circle at 0% 35%, #ffd84d66 0 9rem, transparent 9.1rem),
+    radial-gradient(circle at 100% 55%, #ff7ab855 0 11rem, transparent 11.1rem),
+    radial-gradient(circle at 5% 75%, #7c5cff33 0 10rem, transparent 10.1rem);
+}
+.hero {
+  background-image:
+    radial-gradient(circle at 4% 12%, #ffd84d 0 4rem, transparent 4.1rem),
+    radial-gradient(circle at 52% 8%, #ff7ab8 0 2.2rem, transparent 2.3rem),
+    radial-gradient(circle at 3% 92%, #a78bfa 0 5rem, transparent 5.1rem),
+    radial-gradient(circle at 48% 96%, #5ee6b0 0 3rem, transparent 3.1rem),
+    radial-gradient(circle at 97% 18%, #ff6b2c 0 2.5rem, transparent 2.6rem);
+}
+.contact { border-top: .6rem solid; border-image: linear-gradient(90deg, #ffd84d, #ff6b2c, #ff7ab8, #a78bfa, #5ee6b0) 1; }
+.contact li { margin-bottom: .5rem; }
